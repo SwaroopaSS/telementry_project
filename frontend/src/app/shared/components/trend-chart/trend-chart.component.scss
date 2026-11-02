@@ -1,0 +1,44 @@
+:host {
+  display: block;
+}
+
+.chart-wrap {
+  position: relative;
+  height: 150px;
+}
+
+canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.reset-zoom {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  padding: 3px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.chart-wrap:hover .reset-zoom {
+  opacity: 1;
+}
+
+.reset-zoom:hover {
+  color: var(--text-primary);
+  border-color: var(--accent-cyan);
+}
+
+.chart-hint {
+  margin: 4px 0 0;
+  font-size: 0.66rem;
+  color: var(--text-faint);
+  text-align: right;
+}

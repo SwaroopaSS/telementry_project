@@ -1,0 +1,18 @@
+<svg class="gauge" viewBox="0 0 200 200" [attr.data-status]="status()">
+  <path class="track" [attr.d]="trackPath()" />
+
+  @for (arc of zoneArcs(); track $index) {
+    <path class="zone" [ngClass]="arc.cssClass" [attr.d]="arc.path" />
+  }
+
+  @for (tick of tickMarks(); track $index) {
+    <line class="tick" [attr.x1]="tick.x1" [attr.y1]="tick.y1" [attr.x2]="tick.x2" [attr.y2]="tick.y2" />
+  }
+
+  <circle class="hub" cx="100" cy="100" r="7" />
+  <line
+    class="needle"
+    x1="100" y1="100" x2="100" y2="22"
+    [style.transform]="'rotate(' + needleAngle() + 'deg)'"
+  />
+</svg>

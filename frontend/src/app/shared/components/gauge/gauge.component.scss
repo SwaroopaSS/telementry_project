@@ -1,0 +1,56 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.gauge {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.track {
+  fill: none;
+  stroke: var(--border-strong);
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+
+.zone {
+  fill: none;
+  stroke-width: 6;
+  stroke-linecap: butt;
+  opacity: 0.9;
+}
+
+.zone-normal { stroke: var(--accent-cyan); }
+.zone-warning { stroke: var(--accent-amber); }
+.zone-critical { stroke: var(--accent-red); }
+
+.tick {
+  stroke: var(--text-muted);
+  stroke-width: 1.5;
+  opacity: 0.6;
+}
+
+.hub {
+  fill: var(--text-primary);
+}
+
+.needle {
+  stroke: var(--text-primary);
+  stroke-width: 3;
+  stroke-linecap: round;
+  transform-origin: 100px 100px;
+  transition: transform 0.6s cubic-bezier(0.34, 1.2, 0.4, 1);
+  filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.35));
+}
+
+.gauge[data-status='warning'] .needle {
+  stroke: var(--accent-amber);
+}
+
+.gauge[data-status='critical'] .needle {
+  stroke: var(--accent-red);
+  filter: drop-shadow(0 0 6px var(--accent-red-glow));
+}

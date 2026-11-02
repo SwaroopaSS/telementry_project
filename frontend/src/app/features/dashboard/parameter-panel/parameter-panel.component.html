@@ -1,0 +1,42 @@
+<section class="panel" [attr.data-status]="status()">
+  <header class="panel-header">
+    <div class="title-group">
+      <span class="eyebrow">{{ meta().key }}</span>
+      <h2>{{ meta().label }}</h2>
+    </div>
+    <span class="status-badge" [attr.data-status]="status()">{{ status() }}</span>
+  </header>
+
+  <div class="gauge-row">
+    <app-gauge
+      [value]="snapshot().value"
+      [min]="meta().gaugeMin"
+      [max]="meta().gaugeMax"
+      [thresholds]="meta().thresholds"
+      [status]="status()"
+    />
+    <div class="readout">
+      <span class="readout-value">{{ displayValue() | number: '1.0-2' }}</span>
+      <select
+        class="unit-select"
+        [value]="effectiveUnit()"
+        (change)="onUnitChange($any($event.target).value)"
+        [attr.aria-label]="'Select unit for ' + meta().label"
+      >
+        @for (unit of meta().units; track unit) {
+          <option [value]="unit">{{ unit }}</option>
+        }
+      </select>
+    </div>
+  </div>
+
+  <div class="meta-row">
+    <span>Last updated: {{ formattedTime() }}</span>
+  </div>
+
+  <app-trend-chart
+    [data]="displayHistory()"
+    [unit]="effectiveUnit()"
+    [accentColor]="accentColor()"
+  />
+</section>

@@ -1,0 +1,80 @@
+
+:root {
+  --font-display: 'Space Grotesk', 'Inter', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+}
+
+/* Dark theme (default) - deep instrumentation navy */
+:root,
+[data-theme='dark'] {
+  --bg-primary: #0a0f1c;
+  --bg-surface: #111a2e;
+  --bg-surface-2: #182338;
+  --border: #232f4a;
+  --border-strong: #2b3a5c;
+  --text-primary: #e6edf5;
+  --text-muted: #96a3be;
+  --text-faint: #5f6d8a;
+
+  --accent-cyan: #2dd4bf;
+  --accent-cyan-glow: rgba(45, 212, 191, 0.45);
+  --accent-amber: #f5a623;
+  --accent-amber-glow: rgba(245, 166, 35, 0.4);
+  --accent-red: #ef4444;
+  --accent-red-glow: rgba(239, 68, 68, 0.45);
+}
+
+/* Light theme - clean control-room daylight */
+[data-theme='light'] {
+  --bg-primary: #f0f3f8;
+  --bg-surface: #ffffff;
+  --bg-surface-2: #eef1f7;
+  --border: #dde3ee;
+  --border-strong: #c7d0e0;
+  --text-primary: #131b2c;
+  --text-muted: #566280;
+  --text-faint: #8791a8;
+
+  --accent-cyan: #0f9d8f;
+  --accent-cyan-glow: rgba(15, 157, 143, 0.3);
+  --accent-amber: #b5760a;
+  --accent-amber-glow: rgba(181, 118, 10, 0.3);
+  --accent-red: #d1352b;
+  --accent-red-glow: rgba(209, 53, 43, 0.3);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, select {
+  font-family: inherit;
+}
+
+::selection {
+  background: var(--accent-cyan-glow);
+}
+
+/* Respect reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
